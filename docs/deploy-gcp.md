@@ -40,6 +40,12 @@ Point a domain at `<IP>` with an `A` record. Caddy needs it for the HTTPS certif
 - Own domain (about 10 €/year): add `A  tornei  <IP>` at your registrar.
 - Free: a subdomain from [DuckDNS](https://www.duckdns.org) (`<name>.duckdns.org` → `<IP>`).
 
+To move to another domain later: add its `A` record, then on the VM as `deploy` edit
+`/opt/tornei/.env`, set `DOMAIN` to the new name and `PREVIOUS_DOMAIN` to the old one (it
+redirects there, as long as it still points at `<IP>`), and run
+`docker compose up -d` in `/opt/tornei`. Everyone signs in again (cookies belong to a domain);
+with Google login, add the new redirect URI (step 10).
+
 ## 4. Prepare the server
 
 Open **SSH** from the VM's row in the console, then:

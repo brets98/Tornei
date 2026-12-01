@@ -12,6 +12,12 @@
 	}
 }
 
+# Previous address (e.g. the old DuckDNS name, PREVIOUS_DOMAIN in .env), kept working after a
+# domain change: Caddy keeps its certificate and sends every request to the same path on DOMAIN.
+{$PREVIOUS_DOMAIN:previous.localhost} {
+	redir https://{$DOMAIN}{uri} permanent
+}
+
 # KiteWind (github.com/brets98/wind-finder) runs on the same VM in its own compose project.
 # This Caddy is the only one on ports 80/443: it gets KiteWind's certificate too and forwards
 # its domain to KiteWind's web container, published on the host's docker0 address.
